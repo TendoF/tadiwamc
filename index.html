@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tadiwa — Corporate & Wedding MC | Harare, Zimbabwe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:#0a1628;color:#fff;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+:root{
+  --deep:#0a1628;--mid:#0d2044;--royal:#1a3a6b;
+  --bright:#1e5cff;--electric:#4d8aff;--sky:#a8c8ff;
+  --frost:#d6e8ff;--muted:#8bacd4;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--deep)}
+::-webkit-scrollbar-thumb{background:var(--bright)}
+
+/* NAVBAR */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 60px;transition:background .4s,padding .4s;
+}
+#nav.scrolled{
+  background:rgba(10,22,40,.95);backdrop-filter:blur(16px);
+  padding:14px 60px;border-bottom:1px solid rgba(30,92,255,.12);
+}
+.logo{
+  font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:4px;
+  display:flex;align-items:center;gap:8px;
+}
+.logo span{color:var(--bright)}
+.logo i{color:var(--bright);font-size:13px}
+.nav-links{display:flex;gap:34px;list-style:none;align-items:center}
+.nav-links a{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--frost);transition:color .3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--bright);
+  transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease);
+}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-links .cta{
+  background:var(--bright);color:#fff!important;
+  padding:10px 24px;border-radius:2px;
+  box-shadow:0 0 20px rgba(30,92,255,.35);
+  transition:background .3s,box-shadow .3s,transform .3s!important;
+}
+.nav-links .cta:hover{background:var(--electric)!important;box-shadow:0 0 40px rgba(30,92,255,.6)!important;transform:translateY(-2px)}
+.nav-links .cta::after{display:none!important}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;cursor:pointer;padding:4px;
+}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;transition:all .35s var(--ease);transform-origin:center}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-nav{
+  position:fixed;inset:0;z-index:899;
+  background:rgba(10,22,40,.98);backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  transform:translateY(-100%);transition:transform .6s var(--ease);
+}
+.mob-nav.open{transform:translateY(0)}
+.mob-nav a{
+  font-family:'Cormorant Garamond',serif;font-size:32px;letter-spacing:3px;
+  opacity:0;transform:translateY(18px);transition:opacity .4s,transform .4s,color .3s;
+}
+.mob-nav.open a{opacity:1;transform:translateY(0)}
+.mob-nav.open a:nth-child(1){transition-delay:.07s}
+.mob-nav.open a:nth-child(2){transition-delay:.13s}
+.mob-nav.open a:nth-child(3){transition-delay:.19s}
+.mob-nav.open a:nth-child(4){transition-delay:.25s}
+.mob-nav.open a:nth-child(5){transition-delay:.31s}
+.mob-nav.open a:nth-child(6){transition-delay:.37s}
+.mob-nav a:hover{color:var(--electric)}
+
+/* HERO */
+#hero{
+  position:relative;height:100vh;min-height:580px;
+  display:grid;grid-template-columns:55% 45%;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:radial-gradient(ellipse 70% 70% at 30% 50%,rgba(30,92,255,.15) 0%,transparent 70%),
+    linear-gradient(135deg,#060e1c 0%,#0a1628 50%,#0d2044 100%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;z-index:0;
+  background-image:linear-gradient(rgba(30,92,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(30,92,255,.05) 1px,transparent 1px);
+  background-size:70px 70px;animation:gridDrift 25s linear infinite;
+}
+@keyframes gridDrift{to{transform:translateY(70px)}}
+.hero-left{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 44px 0 60px;padding-top:80px;
+}
+.hero-tag{
+  display:flex;align-items:center;gap:10px;
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--electric);margin-bottom:14px;
+  opacity:0;animation:up .7s .2s forwards;
+}
+.hero-tag::before,.hero-tag::after{content:'';width:26px;height:1px;background:var(--electric)}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(34px,3.4vw,64px);
+  line-height:1.03;font-weight:300;margin-bottom:14px;
+  opacity:0;animation:up .9s .35s forwards;
+}
+.hero-h1 em{font-style:italic;color:var(--electric);display:block}
+.hero-h1 strong{font-weight:600;display:block}
+.hero-p{
+  font-size:14px;line-height:1.65;color:var(--sky);
+  max-width:380px;margin-bottom:28px;
+  opacity:0;animation:up .9s .5s forwards;
+}
+.hero-btns{
+  display:flex;gap:10px;flex-wrap:wrap;
+  opacity:0;animation:up .9s .65s forwards;
+}
+.btn-fill{
+  background:var(--bright);color:#fff;
+  padding:13px 26px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:500;
+  border-radius:2px;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 0 26px rgba(30,92,255,.4);
+  transition:background .3s,box-shadow .3s,transform .3s;
+  white-space:nowrap;font-family:'DM Sans',sans-serif;
+}
+.btn-fill:hover{background:var(--electric);box-shadow:0 0 46px rgba(30,92,255,.65);transform:translateY(-2px)}
+.btn-line{
+  color:var(--frost);background:transparent;
+  padding:13px 22px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:400;
+  border-radius:2px;border:1px solid rgba(77,138,255,.35);cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:border-color .3s,background .3s,transform .3s,color .3s;
+  white-space:nowrap;font-family:'DM Sans',sans-serif;
+}
+.btn-line:hover{border-color:var(--bright);color:#fff;background:rgba(30,92,255,.1);transform:translateY(-2px)}
+.hero-right{position:relative;overflow:hidden;z-index:1}
+.hero-right img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+  filter:saturate(.75) brightness(.8);
+}
+.hero-right::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to right,var(--deep) 0%,rgba(10,22,40,.12) 38%,transparent 65%);
+}
+.hero-stats{
+  position:absolute;bottom:36px;right:20px;z-index:2;
+  display:flex;flex-direction:column;gap:18px;
+  opacity:0;animation:fromR 1s .9s forwards;
+}
+.st{text-align:right;border-right:2px solid var(--bright);padding-right:12px}
+.st-n{font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1}
+.st-l{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fromR{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+
+/* MARQUEE */
+.marquee-bar{background:var(--bright);overflow:hidden;padding:14px 0}
+.marquee-inner{
+  display:flex;gap:46px;white-space:nowrap;
+  animation:mq 28s linear infinite;width:max-content;
+}
+.marquee-inner span{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:4px;color:rgba(255,255,255,.85)}
+.marquee-inner .dot{color:rgba(255,255,255,.3);font-size:8px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SHARED */
+.sec{padding:110px 60px}
+.ey{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--electric);margin-bottom:14px;
+}
+.ey::before{content:'';width:34px;height:1px;background:var(--electric)}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(30px,3.6vw,60px);font-weight:300;line-height:1.1;margin-bottom:14px;
+}
+.sec-title em{font-style:italic;color:var(--electric)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* SERVICES */
+#services{background:linear-gradient(180deg,var(--deep) 0%,#060e1c 100%)}
+.svc-intro{max-width:540px;margin-bottom:66px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.svc{
+  background:rgba(13,32,68,.5);border:1px solid rgba(30,92,255,.08);
+  padding:42px 34px;position:relative;overflow:hidden;
+  transition:background .4s,transform .4s;cursor:default;
+}
+.svc::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--bright);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);
+}
+.svc:hover{background:rgba(13,32,68,.9);transform:translateY(-5px)}
+.svc:hover::after{transform:scaleX(1)}
+.svc-n{position:absolute;top:20px;right:20px;font-family:'Bebas Neue',sans-serif;font-size:50px;color:rgba(30,92,255,.07);line-height:1;transition:color .4s}
+.svc:hover .svc-n{color:rgba(30,92,255,.13)}
+.svc-ico{
+  width:52px;height:52px;margin-bottom:24px;
+  background:rgba(30,92,255,.08);border:1px solid rgba(30,92,255,.22);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:19px;color:var(--electric);transition:all .4s;
+}
+.svc:hover .svc-ico{background:var(--bright);color:#fff;box-shadow:0 0 24px rgba(30,92,255,.5);transform:rotate(5deg) scale(1.08)}
+.svc h3{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:400;margin-bottom:10px}
+.svc p{color:var(--muted);font-size:13px;line-height:1.7}
+.svc-price{
+  display:inline-block;margin-top:14px;
+  font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--electric);letter-spacing:2px;
+}
+
+/* ABOUT */
+#about{background:var(--deep);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-imgs{position:relative;height:560px}
+.ai-main{position:absolute;top:0;left:0;width:72%;height:78%;object-fit:cover;filter:saturate(.8);transition:transform .8s var(--ease)}
+.ai-main:hover{transform:scale(1.02)}
+.ai-acc{position:absolute;bottom:0;right:0;width:55%;height:50%;object-fit:cover;filter:saturate(.8);border:4px solid var(--deep);transition:transform .8s var(--ease)}
+.ai-acc:hover{transform:scale(1.02)}
+.about-badge{position:absolute;bottom:52px;left:-14px;z-index:2;background:var(--bright);padding:16px 22px}
+.ab-n{font-family:'Bebas Neue',sans-serif;font-size:46px;line-height:1}
+.ab-l{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.about-text p{color:var(--sky);font-size:14px;line-height:1.8;margin-bottom:16px}
+.hls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+.hl{display:flex;align-items:flex-start;gap:11px}
+.hl-ico{
+  width:34px;height:34px;flex-shrink:0;
+  background:rgba(30,92,255,.1);border:1px solid rgba(30,92,255,.2);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--electric);font-size:12px;transition:all .3s;
+}
+.hl:hover .hl-ico{background:var(--bright);color:#fff;box-shadow:0 0 16px rgba(30,92,255,.4)}
+.hl-txt{font-size:13px;color:var(--frost);line-height:1.5}
+.hl-txt strong{color:#fff;display:block;margin-bottom:2px;font-size:14px}
+
+/* PORTFOLIO */
+#portfolio{background:linear-gradient(180deg,#060e1c 0%,var(--deep) 100%)}
+.port-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;flex-wrap:wrap;gap:22px}
+.port-filters{display:flex;gap:5px;flex-wrap:wrap}
+.fb{
+  padding:8px 18px;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  background:none;border:1px solid rgba(30,92,255,.2);color:var(--muted);border-radius:2px;cursor:pointer;transition:all .3s;
+}
+.fb.active,.fb:hover{background:var(--bright);border-color:var(--bright);color:#fff}
+.port-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.pi{position:relative;overflow:hidden;background:var(--royal);cursor:pointer}
+.pi:nth-child(1){grid-column:span 7;min-height:450px}
+.pi:nth-child(2){grid-column:span 5;min-height:222px}
+.pi:nth-child(3){grid-column:span 5;min-height:222px}
+.pi:nth-child(4){grid-column:span 4;min-height:240px}
+.pi:nth-child(5){grid-column:span 4;min-height:240px}
+.pi:nth-child(6){grid-column:span 4;min-height:240px}
+.pi img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.82);transition:transform .8s var(--ease),filter .5s;display:block}
+.pi:hover img{transform:scale(1.07);filter:saturate(.95) brightness(.92)}
+.pi-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,22,40,.9) 0%,transparent 55%);
+  opacity:0;transition:opacity .4s;
+  display:flex;align-items:flex-end;padding:24px;
+}
+.pi:hover .pi-ov{opacity:1}
+.pi-lbl{transform:translateY(14px);transition:transform .4s}
+.pi:hover .pi-lbl{transform:translateY(0)}
+.pi-lbl h4{font-family:'Cormorant Garamond',serif;font-size:19px;margin-bottom:4px}
+.pi-lbl p{font-size:10px;color:var(--sky);letter-spacing:2px;text-transform:uppercase}
+.pi-zoom{
+  position:absolute;top:14px;right:14px;
+  width:36px;height:36px;background:var(--bright);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;
+  transform:scale(0);transition:transform .4s;
+}
+.pi:hover .pi-zoom{transform:scale(1)}
+
+/* WHY */
+#why{background:linear-gradient(135deg,#060e1c 0%,var(--deep) 60%,var(--mid) 100%);position:relative;overflow:hidden}
+#why::before{content:'';position:absolute;top:-150px;right:-150px;width:480px;height:480px;background:radial-gradient(circle,rgba(30,92,255,.07) 0%,transparent 70%);pointer-events:none}
+.why-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:center}
+.why-imgw{position:relative}
+.why-frame{position:absolute;top:-14px;left:-14px;right:14px;bottom:14px;border:1px solid rgba(30,92,255,.2);pointer-events:none}
+.why-imgw img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.7) brightness(.82);position:relative;z-index:1}
+.why-list{display:flex;flex-direction:column}
+.wi{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid rgba(30,92,255,.1);transition:padding-left .35s}
+.wi:first-child{padding-top:0}
+.wi:last-child{border-bottom:none}
+.wi:hover{padding-left:6px}
+.wi-ico{
+  width:52px;height:52px;flex-shrink:0;
+  background:rgba(30,92,255,.08);border:1px solid rgba(30,92,255,.2);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--electric);transition:all .35s;
+}
+.wi:hover .wi-ico{background:var(--bright);color:#fff;box-shadow:0 0 20px rgba(30,92,255,.5)}
+.wi h4{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;margin-bottom:5px}
+.wi p{color:var(--muted);font-size:13px;line-height:1.7}
+
+/* PROCESS */
+#process{background:var(--deep);text-align:center}
+.proc-hd{margin-bottom:66px}
+.proc-hd .ey{justify-content:center}
+.proc-steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative;gap:10px}
+.proc-steps::before{content:'';position:absolute;top:43px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,transparent,var(--bright),transparent)}
+.ps{padding:0 18px}
+.ps-ring{
+  width:86px;height:86px;border-radius:50%;
+  border:1px solid rgba(30,92,255,.26);background:rgba(30,92,255,.06);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;font-size:22px;color:var(--electric);transition:all .4s;
+}
+.ps:hover .ps-ring{background:var(--bright);color:#fff;border-color:var(--bright);box-shadow:0 0 34px rgba(30,92,255,.5);transform:scale(1.08)}
+.ps h4{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;margin-bottom:9px}
+.ps p{color:var(--muted);font-size:13px;line-height:1.7}
+
+/* TESTIMONIALS */
+#testimonials{background:linear-gradient(180deg,#060e1c 0%,var(--deep) 100%)}
+.testi-hd{text-align:center;margin-bottom:56px}
+.testi-hd .ey{justify-content:center}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tc{
+  background:rgba(13,32,68,.5);border:1px solid rgba(30,92,255,.1);
+  padding:38px 32px;position:relative;overflow:hidden;
+  transition:transform .4s,border-color .4s;
+}
+.tc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--bright);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.tc:hover{transform:translateY(-5px);border-color:rgba(30,92,255,.2)}
+.tc:hover::before{transform:scaleX(1)}
+.tq{font-family:'Cormorant Garamond',serif;font-size:76px;color:rgba(30,92,255,.12);line-height:.6;margin-bottom:16px;display:block}
+.tt{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;line-height:1.65;color:var(--frost);margin-bottom:24px}
+.ta{display:flex;align-items:center;gap:12px}
+.ta img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(30,92,255,.26);filter:saturate(.6)}
+.ta-stars{color:var(--electric);font-size:11px;margin-bottom:3px;letter-spacing:2px}
+.ta-name{font-weight:500;font-size:13px;margin-bottom:1px}
+.ta-role{font-size:11px;color:var(--muted)}
+
+/* BOOKING */
+#booking{background:linear-gradient(135deg,var(--mid) 0%,#060e1c 100%);position:relative;overflow:hidden}
+#booking::before{content:'BOOK';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:240px;color:rgba(30,92,255,.025);line-height:1;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;position:relative;z-index:1}
+.bl p{color:var(--sky);font-size:14px;line-height:1.8;margin-bottom:32px}
+.perks{display:flex;flex-direction:column;gap:12px}
+.perk{display:flex;align-items:center;gap:11px;font-size:13px;color:var(--frost)}
+.pk{width:26px;height:26px;flex-shrink:0;border-radius:50%;background:rgba(30,92,255,.14);display:flex;align-items:center;justify-content:center;color:var(--electric);font-size:10px}
+.form{display:flex;flex-direction:column;gap:13px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sky)}
+.fg input,.fg select,.fg textarea{
+  background:rgba(255,255,255,.04);border:1px solid rgba(30,92,255,.17);
+  color:#fff;padding:12px 15px;font-size:13px;border-radius:2px;outline:none;
+  font-family:'DM Sans',sans-serif;transition:border-color .3s,box-shadow .3s;
+}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.2)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--bright);box-shadow:0 0 14px rgba(30,92,255,.13)}
+.fg select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='%234d8aff' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.fg select option{background:var(--mid)}
+.fg textarea{resize:vertical;min-height:105px}
+.sub-btn{
+  background:var(--bright);color:#fff;border:none;
+  padding:15px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:500;
+  border-radius:2px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 0 24px rgba(30,92,255,.3);
+  transition:background .3s,box-shadow .3s,transform .3s;
+  font-family:'DM Sans',sans-serif;margin-top:5px;
+}
+.sub-btn:hover{background:var(--electric);box-shadow:0 0 46px rgba(30,92,255,.6);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:#040b18;padding:68px 60px 34px;border-top:1px solid rgba(30,92,255,.1)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:46px;margin-bottom:46px}
+.foot-brand .logo{margin-bottom:16px;display:inline-flex;font-size:22px}
+.foot-brand p{color:var(--muted);font-size:13px;line-height:1.7;max-width:250px;margin-bottom:22px}
+.socials{display:flex;gap:9px}
+.sl{width:38px;height:38px;border:1px solid rgba(30,92,255,.17);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;transition:all .3s}
+.sl:hover{border-color:var(--bright);color:#fff;background:rgba(30,92,255,.13);transform:translateY(-2px);box-shadow:0 0 16px rgba(30,92,255,.3)}
+.fc h5{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--sky);margin-bottom:18px}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.fc ul li a{color:var(--muted);font-size:13px;transition:color .3s,padding-left .3s;display:block}
+.fc ul li a:hover{color:#fff;padding-left:4px}
+.fcontact p{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.fcontact p i{color:var(--electric);width:13px;text-align:center}
+.foot-bottom{border-top:1px solid rgba(30,92,255,.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.foot-bottom p{color:var(--muted);font-size:12px}
+.credit{font-size:11px;color:rgba(255,255,255,.22);letter-spacing:.5px}
+.credit a{color:var(--electric)}
+
+/* TABLET */
+@media(max-width:1100px){
+  #nav,#nav.scrolled{padding:18px 30px}
+  .sec{padding:90px 30px}
+  #about{grid-template-columns:1fr;gap:48px}
+  .why-grid{grid-template-columns:1fr;gap:48px}
+  .why-imgw{max-width:460px}
+  .booking-grid{grid-template-columns:1fr;gap:48px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:34px}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:1fr 1fr}
+  .proc-steps{grid-template-columns:repeat(2,1fr);gap:38px}
+  .proc-steps::before{display:none}
+  #hero{grid-template-columns:52% 48%}
+  .hero-left{padding:0 30px 0 30px;padding-top:80px}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  #nav,#nav.scrolled{padding:14px 18px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  #hero{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto;min-height:auto}
+  .hero-left{grid-row:1;padding:90px 18px 28px}
+  .hero-tag{font-size:8px;letter-spacing:3px}
+  .hero-h1{font-size:clamp(26px,7vw,38px)}
+  .hero-p{font-size:12px;max-width:100%}
+  .btn-fill,.btn-line{font-size:10px;padding:11px 18px}
+  .hero-right{grid-row:2;height:54vw;min-height:200px}
+  .hero-right::before{background:linear-gradient(to bottom,var(--deep) 0%,transparent 35%)}
+  .hero-stats{display:none}
+  .sec{padding:60px 18px}
+  .sec-title{font-size:clamp(24px,6.5vw,36px)}
+  .ey{font-size:9px;letter-spacing:3px}
+  .svc-grid{grid-template-columns:1fr}
+  .svc{padding:30px 24px}
+  .svc h3{font-size:20px}
+  .svc p{font-size:12px}
+  .port-grid{grid-template-columns:1fr 1fr}
+  .pi:nth-child(1){grid-column:span 2;min-height:220px}
+  .pi:nth-child(2),.pi:nth-child(3),.pi:nth-child(4),.pi:nth-child(5),.pi:nth-child(6){grid-column:span 1;min-height:140px}
+  .testi-grid{grid-template-columns:1fr}
+  .tc{padding:28px 22px}
+  .tt{font-size:15px}
+  .proc-steps{grid-template-columns:1fr 1fr;gap:24px}
+  .ps h4{font-size:17px}
+  .ps p{font-size:12px}
+  .fr{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:28px}
+  .about-imgs{height:280px}
+  .ai-main{width:68%;height:75%}
+  .ai-acc{width:52%;height:48%}
+  .foot-bottom{flex-direction:column;align-items:flex-start}
+  .port-head{flex-direction:column;align-items:flex-start}
+  .hls{grid-template-columns:1fr}
+  .hl-txt{font-size:12px}
+  .hl-txt strong{font-size:13px}
+  .about-text p{font-size:13px}
+  .wi h4{font-size:18px}
+  .wi p{font-size:12px}
+  .perk{font-size:12px}
+  .bl p{font-size:13px}
+}
+@media(max-width:400px){
+  .hero-btns{flex-direction:column;align-items:stretch}
+  .btn-fill,.btn-line{justify-content:center;width:100%}
+  .proc-steps{grid-template-columns:1fr}
+  .hero-h1{font-size:clamp(22px,6.5vw,30px)}
+}
+</style>
+</head>
+<body>
+
+<div class="mob-nav" id="mobNav">
+  <a href="#about"     onclick="closeNav()">About</a>
+  <a href="#services"  onclick="closeNav()">Services</a>
+  <a href="#portfolio" onclick="closeNav()">Portfolio</a>
+  <a href="#why"       onclick="closeNav()">Why Tadiwa</a>
+  <a href="#process"   onclick="closeNav()">Process</a>
+  <a href="#booking"   onclick="closeNav()">Book Now</a>
+</div>
+
+<nav id="nav">
+  <a href="#" class="logo"><i class="fa-solid fa-microphone"></i> TADIWA<span>MC</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Events</a></li>
+    <li><a href="#why">Why Tadiwa</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#booking" class="cta">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="ham" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-left">
+    <div class="hero-tag"><span>Harare, Zimbabwe — Available Nationwide</span></div>
+    <h1 class="hero-h1">
+      <span>Your Event Deserves</span>
+      <em>The Perfect</em>
+      <strong>Voice.</strong>
+    </h1>
+    <p class="hero-p">Professional MC for weddings, corporate events, lobola receptions & private functions. Elegant, well-coordinated, and unforgettable — every time.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-fill"><i class="fa-solid fa-calendar-check"></i> Book Tadiwa <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#services" class="btn-line"><i class="fa-solid fa-list"></i> View Services & Pricing</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="x3.jpeg" alt="MC at wedding event"/>
+    <div class="hero-stats">
+      <div class="st"><div class="st-n">300+</div><div class="st-l">Events Hosted</div></div>
+      <div class="st"><div class="st-n">5★</div><div class="st-l">Client Rating</div></div>
+      <div class="st"><div class="st-n">7+</div><div class="st-l">Years Experience</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <span>WEDDING MC</span><span class="dot">◆</span><span>CORPORATE EVENTS</span><span class="dot">◆</span><span>LOBOLA RECEPTIONS</span><span class="dot">◆</span><span>MC DJ PA SYSTEM</span><span class="dot">◆</span><span>SOCIAL EVENTS</span><span class="dot">◆</span><span>FORMAL FUNCTIONS</span><span class="dot">◆</span><span>HARARE ZIMBABWE</span><span class="dot">◆</span>
+    <span>WEDDING MC</span><span class="dot">◆</span><span>CORPORATE EVENTS</span><span class="dot">◆</span><span>LOBOLA RECEPTIONS</span><span class="dot">◆</span><span>MC DJ PA SYSTEM</span><span class="dot">◆</span><span>SOCIAL EVENTS</span><span class="dot">◆</span><span>FORMAL FUNCTIONS</span><span class="dot">◆</span><span>HARARE ZIMBABWE</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="sec">
+  <div class="svc-intro reveal">
+    <div class="ey">Services & Pricing</div>
+    <h2 class="sec-title">Premium <em>MC Services</em> for Every Occasion</h2>
+  </div>
+  <div class="svc-grid">
+    <div class="svc reveal d1">
+      <div class="svc-n">01</div><div class="svc-ico"><i class="fa-solid fa-compact-disc"></i></div>
+      <h3>MC, DJ & PA System</h3>
+      <p>All-in-one entertainment package. Professional MC, DJ services, and full PA system setup. The complete event experience.</p>
+      <span class="svc-price">US$350</span>
+    </div>
+    <div class="svc reveal d2">
+      <div class="svc-n">02</div><div class="svc-ico"><i class="fa-solid fa-rings-wedding"></i></div>
+      <h3>Wedding & Reception MC</h3>
+      <p>Elegant, well-coordinated wedding hosting. From ceremony to reception, every moment flows beautifully under expert guidance.</p>
+      <span class="svc-price">US$200</span>
+    </div>
+    <div class="svc reveal d3">
+      <div class="svc-n">03</div><div class="svc-ico"><i class="fa-solid fa-star"></i></div>
+      <h3>Roora / LOBO Weddings</h3>
+      <p>Professional Lobola and reception hosting with cultural sensitivity and flair. Your heritage, celebrated with elegance.</p>
+      <span class="svc-price">US$150</span>
+    </div>
+    <div class="svc reveal d1">
+      <div class="svc-n">04</div><div class="svc-ico"><i class="fa-solid fa-users"></i></div>
+      <h3>Social & Private Events</h3>
+      <p>Fun, interactive, and respectful hosting for social gatherings and private functions. Energy that matches the room perfectly.</p>
+      <span class="svc-price">US$120</span>
+    </div>
+    <div class="svc reveal d2">
+      <div class="svc-n">05</div><div class="svc-ico"><i class="fa-solid fa-briefcase"></i></div>
+      <h3>Corporate & Formal Events</h3>
+      <p>Professional hosting with clear diction, executive presence, and event management expertise for formal corporate settings.</p>
+      <span class="svc-price">US$120</span>
+    </div>
+    <div class="svc reveal d3">
+      <div class="svc-n">06</div><div class="svc-ico"><i class="fa-solid fa-sliders"></i></div>
+      <h3>Custom Package</h3>
+      <p>Need something tailored? Get a custom quote based on your event type, duration, and specific requirements. Let's talk.</p>
+      <span class="svc-price">Get a Quote</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="about-imgs reveal">
+    <img src="x7.jpeg" alt="Tadiwa MC performing" class="ai-main"/>
+    <img src="x4.jpeg" alt="Event MC on stage" class="ai-acc"/>
+    <div class="about-badge"><div class="ab-n">7+</div><div class="ab-l">Years of Excellence</div></div>
+  </div>
+  <div class="about-text">
+    <div class="ey reveal">The Man Behind the Mic</div>
+    <h2 class="sec-title reveal">Tadiwa — <em>Corporate &amp; Wedding</em> MC</h2>
+    <p class="reveal d1">Based in Harare and available nationwide, Tadiwa is one of Zimbabwe's most sought-after professional MCs. With a commanding presence, warm personality, and razor-sharp event management skills, every event he hosts becomes a memorable experience.</p>
+    <p class="reveal d2">From intimate lobola ceremonies to large-scale corporate galas, Tadiwa adapts effortlessly to every setting. Please share your event type, date, location, and expected audience size to receive a personalised quote and confirm availability.</p>
+    <div class="hls reveal d3">
+      <div class="hl"><div class="hl-ico"><i class="fa-solid fa-microphone"></i></div><div class="hl-txt"><strong>Bilingual MC</strong>English & Shona fluency</div></div>
+      <div class="hl"><div class="hl-ico"><i class="fa-solid fa-compact-disc"></i></div><div class="hl-txt"><strong>DJ & PA System</strong>Full audio setup available</div></div>
+      <div class="hl"><div class="hl-ico"><i class="fa-solid fa-calendar-check"></i></div><div class="hl-txt"><strong>By Appointment</strong>Confirm your date early</div></div>
+      <div class="hl"><div class="hl-ico"><i class="fa-solid fa-globe"></i></div><div class="hl-txt"><strong>Nationwide</strong>Harare-based, travels anywhere</div></div>
+    </div>
+    <a href="#booking" class="btn-fill reveal d4" style="display:inline-flex;margin-top:8px"><i class="fa-solid fa-calendar-check"></i> Book Tadiwa Now <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- PORTFOLIO / EVENTS -->
+<section id="portfolio" class="sec">
+  <div class="port-head">
+    <div><div class="ey reveal">Past Events</div><h2 class="sec-title reveal">Events <em>Hosted</em></h2></div>
+    <div class="port-filters reveal">
+      <button class="fb active" onclick="setFilter(this)">All</button>
+      <button class="fb" onclick="setFilter(this)">Wedding</button>
+      <button class="fb" onclick="setFilter(this)">Corporate</button>
+      <button class="fb" onclick="setFilter(this)">Lobola</button>
+      <button class="fb" onclick="setFilter(this)">Social</button>
+    </div>
+  </div>
+  <div class="port-grid reveal">
+    <div class="pi"><img src="x2.jpeg" alt="" loading="lazy"/><div class="pi-ov"><div class="pi-zoom"><i class="fa-solid fa-expand"></i></div><div class="pi-lbl"><h4>Grand Wedding Reception</h4><p>Wedding · MC & DJ</p></div></div></div>
+    <div class="pi"><img src="x1.jpeg" alt="" loading="lazy"/><div class="pi-ov"><div class="pi-zoom"><i class="fa-solid fa-expand"></i></div><div class="pi-lbl"><h4>Corporate Gala Dinner</h4><p>Corporate · Formal</p></div></div></div>
+    <div class="pi"><img src="x9.jpeg" alt="" loading="lazy"/><div class="pi-ov"><div class="pi-zoom"><i class="fa-solid fa-expand"></i></div><div class="pi-lbl"><h4>Roora / Lobola Ceremony</h4><p>Lobola · Cultural</p></div></div></div>
+    <div class="pi"><img src="x6.jpeg" alt="" loading="lazy"/><div class="pi-ov"><div class="pi-zoom"><i class="fa-solid fa-expand"></i></div><div class="pi-lbl"><h4>Private Birthday Bash</h4><p>Social · Private</p></div></div></div>
+    <div class="pi"><img src="x5.jpeg" alt="" loading="lazy"/><div class="pi-ov"><div class="pi-zoom"><i class="fa-solid fa-expand"></i></div><div class="pi-lbl"><h4>Awards Ceremony</h4><p>Corporate · Formal</p></div></div></div>
+    <div class="pi"><img src="x11.jpeg" alt="" loading="lazy"/><div class="pi-ov"><div class="pi-zoom"><i class="fa-solid fa-expand"></i></div><div class="pi-lbl"><h4>Wedding After-Party</h4><p>Wedding · Social</p></div></div></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="sec">
+  <div class="why-grid">
+    <div class="why-imgw reveal">
+      <div class="why-frame"></div>
+      <img src="x7.jpeg" alt="MC with microphone" loading="lazy"/>
+    </div>
+    <div>
+      <div class="ey reveal">Why Tadiwa</div>
+      <h2 class="sec-title reveal" style="margin-bottom:38px">Not Just Another <em>MC</em></h2>
+      <div class="why-list">
+        <div class="wi reveal d1"><div class="wi-ico"><i class="fa-solid fa-microphone-lines"></i></div><div><h4>Commanding Presence</h4><p>Tadiwa commands any room — corporate boardroom or wedding hall. His energy sets the tone and keeps it perfect all evening.</p></div></div>
+        <div class="wi reveal d2"><div class="wi-ico"><i class="fa-solid fa-gears"></i></div><div><h4>Expert Event Flow</h4><p>Every transition, every announcement, every moment — managed with precision so your guests experience a seamless event.</p></div></div>
+        <div class="wi reveal d3"><div class="wi-ico"><i class="fa-solid fa-handshake"></i></div><div><h4>Cultural Sensitivity</h4><p>Deep respect for Zimbabwean traditions. Lobola and cultural ceremonies handled with authenticity and heartfelt warmth.</p></div></div>
+        <div class="wi reveal d4"><div class="wi-ico"><i class="fa-solid fa-compact-disc"></i></div><div><h4>Full Entertainment Package</h4><p>MC, DJ, and PA system all in one. No need to coordinate multiple vendors — Tadiwa delivers the complete experience.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="sec">
+  <div class="proc-hd"><div class="ey reveal">How It Works</div><h2 class="sec-title reveal">From <em>Enquiry</em> to a Perfect Event</h2></div>
+  <div class="proc-steps">
+    <div class="ps reveal d1"><div class="ps-ring"><i class="fa-solid fa-comments"></i></div><h4>Get in Touch</h4><p>Share your event type, date, location, and expected audience size via WhatsApp or the form below.</p></div>
+    <div class="ps reveal d2"><div class="ps-ring"><i class="fa-solid fa-file-invoice"></i></div><h4>Confirm & Quote</h4><p>Tadiwa reviews your details, confirms availability, and provides your personalised rate card within 24 hours.</p></div>
+    <div class="ps reveal d3"><div class="ps-ring"><i class="fa-solid fa-pen-nib"></i></div><h4>Event Planning</h4><p>Together you'll go through the run of show, preferred style, and any special moments to be highlighted.</p></div>
+    <div class="ps reveal d4"><div class="ps-ring"><i class="fa-solid fa-microphone"></i></div><h4>Show Time</h4><p>Tadiwa arrives prepared and professional. Your event is in the best hands — and it will show from the first word.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="sec">
+  <div class="testi-hd"><div class="ey reveal">Client Stories</div><h2 class="sec-title reveal">What Clients <em>Say</em></h2></div>
+  <div class="testi-grid">
+    <div class="tc reveal d1"><span class="tq">"</span><p class="tt">Tadiwa was absolutely brilliant at our wedding. He kept the energy perfect from start to finish. Our guests couldn't stop complimenting how smoothly everything flowed.</p><div class="ta"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&h=100&q=80&fit=crop" alt=""/><div><div class="ta-stars">★★★★★</div><div class="ta-name">Rutendo & Farai</div><div class="ta-role">Newlyweds, Harare</div></div></div></div>
+    <div class="tc reveal d2"><span class="tq">"</span><p class="tt">We hired Tadiwa for our annual corporate awards dinner. His professionalism and executive presence were exactly what we needed. Will definitely book again next year.</p><div class="ta"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&q=80&fit=crop" alt=""/><div><div class="ta-stars">★★★★★</div><div class="ta-name">David M.</div><div class="ta-role">HR Director, Harare CBD</div></div></div></div>
+    <div class="tc reveal d3"><span class="tq">"</span><p class="tt">Our lobola ceremony was so beautifully hosted. Tadiwa respected every tradition while keeping the mood light and joyful. The whole family was impressed. Highly recommended.</p><div class="ta"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=100&h=100&q=80&fit=crop" alt=""/><div><div class="ta-stars">★★★★★</div><div class="ta-name">Chido N.</div><div class="ta-role">Roora Ceremony, Chitungwiza</div></div></div></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="sec">
+  <div class="booking-grid">
+    <div class="bl">
+      <div class="ey reveal">Ready to Book?</div>
+      <h2 class="sec-title reveal">Let's Make Your Event <em>Unforgettable</em></h2>
+      <p class="reveal">The best MCs get booked fast. Secure Tadiwa for your event today — share your details and he'll confirm availability and next steps shortly.</p>
+      <div class="perks reveal">
+        <div class="perk"><div class="pk"><i class="fa-solid fa-check"></i></div>Available for weddings, corporate & private events</div>
+        <div class="perk"><div class="pk"><i class="fa-solid fa-check"></i></div>MC, DJ & PA system packages available</div>
+        <div class="perk"><div class="pk"><i class="fa-solid fa-check"></i></div>Personalised rate card on enquiry</div>
+        <div class="perk"><div class="pk"><i class="fa-solid fa-check"></i></div>Open by appointment — book early</div>
+        <div class="perk"><div class="pk"><i class="fa-solid fa-check"></i></div>Call / WhatsApp: +263 71 769 3773</div>
+      </div>
+    </div>
+    <div class="reveal d2">
+      <div class="form">
+        <div class="fr">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="Tinashe"/></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Moyo"/></div>
+        </div>
+        <div class="fg"><label>Email Address</label><input type="email" placeholder="you@email.com"/></div>
+        <div class="fg"><label>WhatsApp / Phone</label><input type="tel" placeholder="+263 77 000 0000"/></div>
+        <div class="fg"><label>Event Type</label>
+          <select>
+            <option value="">Select event type…</option>
+            <option>Wedding & Reception</option>
+            <option>Roora / LOBO Wedding</option>
+            <option>Corporate Event</option>
+            <option>Social / Private Event</option>
+            <option>MC + DJ + PA Package</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fr">
+          <div class="fg"><label>Event Date</label><input type="date"/></div>
+          <div class="fg"><label>Expected Guests</label><input type="text" placeholder="e.g. 150"/></div>
+        </div>
+        <div class="fg"><label>Event Location</label><input type="text" placeholder="Venue name & area…"/></div>
+        <div class="fg"><label>Additional Details</label><textarea placeholder="Anything else Tadiwa should know…"></textarea></div>
+        <button class="sub-btn" onclick="submitForm(this)"><i class="fa-solid fa-paper-plane"></i> Send Booking Request <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a href="#" class="logo"><i class="fa-solid fa-microphone"></i> TADIWA<span>MC</span></a>
+      <p>Professional Corporate & Wedding MC based in Harare, Zimbabwe. Elegant, energetic, and experienced hosting for every occasion — nationwide.</p>
+      <div class="socials">
+        <a href="#" class="sl"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="sl"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" class="sl"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" class="sl"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="fc"><h5>Services</h5><ul>
+      <li><a href="#services">MC, DJ & PA System</a></li>
+      <li><a href="#services">Wedding & Reception MC</a></li>
+      <li><a href="#services">Roora / LOBO Weddings</a></li>
+      <li><a href="#services">Social & Private Events</a></li>
+      <li><a href="#services">Corporate Events</a></li>
+      <li><a href="#services">Custom Packages</a></li>
+    </ul></div>
+    <div class="fc"><h5>Navigate</h5><ul>
+      <li><a href="#about">About Tadiwa</a></li>
+      <li><a href="#portfolio">Events</a></li>
+      <li><a href="#why">Why Tadiwa</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#booking">Book Now</a></li>
+    </ul></div>
+    <div class="fc fcontact">
+      <h5>Contact</h5>
+      <p><i class="fa-solid fa-location-dot"></i> Harare, Zimbabwe</p>
+      <p><i class="fa-brands fa-whatsapp"></i> +263 71 769 3773</p>
+      <p><i class="fa-solid fa-calendar-check"></i> By Appointment Only</p>
+      <p><i class="fa-solid fa-globe"></i> Available Nationwide</p>
+      <br>
+      <a href="#booking" class="btn-fill" style="font-size:11px;padding:11px 20px"><i class="fa-solid fa-calendar-check"></i> Book Now</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2025 Tadiwa | Corporate & Wedding MC. All rights reserved. Harare, Zimbabwe.</p>
+    <p class="credit">Made with precision by <a href="#">Tendo Websites</a></p>
+  </div>
+</footer>
+
+<script>
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => navEl.classList.toggle('scrolled', window.scrollY > 50));
+
+function toggleNav() {
+  const m = document.getElementById('mobNav');
+  const h = document.getElementById('ham');
+  const open = m.classList.toggle('open');
+  h.classList.toggle('open');
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+function closeNav() {
+  document.getElementById('mobNav').classList.remove('open');
+  document.getElementById('ham').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+function setFilter(btn) {
+  document.querySelectorAll('.fb').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function submitForm(btn) {
+  btn.innerHTML = '<i class="fa-solid fa-check"></i> Request Sent! Tadiwa will be in touch.';
+  btn.style.background = '#10b981';
+  btn.style.boxShadow = '0 0 32px rgba(16,185,129,.4)';
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Booking Request <i class="fa-solid fa-arrow-right"></i>';
+    btn.style.background = 'var(--bright)';
+    btn.style.boxShadow = '0 0 24px rgba(30,92,255,.3)';
+  }, 4000);
+}
+</script>
+</body>
+</html>
